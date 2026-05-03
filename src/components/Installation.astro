@@ -1,0 +1,102 @@
+---
+---
+
+<section id="install" class="relative py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="text-center">
+      <h2 class="text-sm font-semibold text-red-400 uppercase tracking-wider">Instalación</h2>
+      <p class="mt-4 text-3xl sm:text-4xl font-bold text-white">
+        Tres caminos, un solo destino
+      </p>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-3 gap-6">
+      <!-- Rápida -->
+      <div class="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+        <div class="border-b border-red-600/30 bg-red-600/5 px-6 py-4 flex items-center gap-2">
+          <span class="text-lg">⚡</span>
+          <h3 class="font-semibold text-white">Rápida (uv)</h3>
+          <span class="ml-auto text-[10px] rounded-md bg-red-600/20 px-2 py-0.5 text-red-400">Recomendado</span>
+        </div>
+        <div class="p-5">
+          <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code># Solo CLI
+uv sync
+
+# CLI + API HTTP
+uv sync --extra api
+
+# Todo (CLI + API + rich)
+uv sync --extra all
+
+# Desarrollo
+uv sync --extra dev</code></pre>
+        </div>
+      </div>
+
+      <!-- Script -->
+      <div class="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+        <div class="border-b border-zinc-800/60 px-6 py-4 flex items-center gap-2">
+          <span class="text-lg">🐧</span>
+          <h3 class="font-semibold text-white">Linux (script)</h3>
+          <span class="ml-auto text-[10px] rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-500">Shell</span>
+        </div>
+        <div class="p-5">
+          <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>bash <(curl -sSL \
+  https://raw.githubusercontent.com/\
+  iiroak/RedTransporteAPI/main/install.sh)</code></pre>
+        </div>
+      </div>
+
+      <!-- Repo -->
+      <div class="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+        <div class="border-b border-zinc-800/60 px-6 py-4 flex items-center gap-2">
+          <span class="text-lg">📦</span>
+          <h3 class="font-semibold text-white">Desde el repo</h3>
+          <span class="ml-auto text-[10px] rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-500">Git</span>
+        </div>
+        <div class="p-5">
+          <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>git clone https://github.com/\
+  iiroak/RedTransporteAPI.git
+
+cd RedTransporteAPI
+
+uv sync --extra all</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- First steps -->
+    <div class="mt-10 rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+      <div class="border-b border-zinc-800/60 px-6 py-4">
+        <h3 class="font-semibold text-white">Primeros pasos después de instalar</h3>
+      </div>
+      <div class="p-5">
+        <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code># 1. Descargar datos GTFS (~150 MB, automático en primer uso)
+uv run red-transporte gtfs update
+
+# 2. Probar la CLI
+uv run red-transporte stop PA433
+
+# 3. Arrancar el servidor HTTP
+uv run red-transporte server
+# Abrí http://localhost:8000/docs para ver la doc interactiva</code></pre>
+      </div>
+    </div>
+
+    <!-- Docker -->
+    <div class="mt-6 rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+      <div class="border-b border-zinc-800/60 px-6 py-4">
+        <h3 class="font-semibold text-white">También con Docker</h3>
+      </div>
+      <div class="p-5">
+        <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code># Pull y run
+docker pull ghcr.io/iiroak/redtransporteapi:latest
+
+docker run -d -p 8000:8000 \
+  -e RED_TRANSPORTE_MASTER_TOKEN=tu_token_secreto \
+  -v red_transporte_data:/data \
+  ghcr.io/iiroak/redtransporteapi:latest</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

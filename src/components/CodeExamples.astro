@@ -1,0 +1,134 @@
+---
+const cliCode = `# Info de un paradero
+uv run red-transporte stop PA433
+
+# Buscar paraderos
+uv run red-transporte search "providencia"
+
+# Paraderos cercanos
+uv run red-transporte nearby -33.4372 -70.6506
+
+# Planificar ruta
+uv run red-transporte plan \\
+  -33.4372 -70.634 \\
+  -33.586 -70.576
+
+# Salida JSON
+uv run red-transporte stop PA433 --json`;
+
+const apiCode = `# Arrancar servidor
+uv run red-transporte server
+# → http://localhost:8000
+# → http://localhost:8000/docs
+
+# Endpoints
+GET /stops/PA433
+GET /routes/506
+GET /nearby/stops?lat=-33.4&lon=-70.6
+GET /routing/plan?from_lat=...&to_lat=...`;
+
+const agentCode = `from red_transporte_api.agent \\
+  import RedTransporteTools
+
+tools = RedTransporteTools()
+
+# Consultas offline
+tools.get_stop_info("PA433")
+tools.search_stops("providencia")
+tools.get_route_info("506")
+
+# Tiempo real
+tools.get_predictions("PA433")
+
+# OpenAI function calling
+defs = tools.get_tool_definitions()
+result = tools.call_tool(
+  "get_stop_info",
+  {"stop_code": "PA433"}
+)`;
+
+const raptorCode = `GET /routing/plan?from_lat=-33.4372&from_lon=-70.634
+      &to_lat=-33.586&to_lon=-70.576
+      &departure_time=09:00:00&day=L&fare_type=normal
+
+{
+  "plans": [{
+    "total_time_human": "1h 9min",
+    "transfers": 2,
+    "fare": { "total": 815, "periodo": "valle" },
+    "legs": [
+      { "mode": "walk", "walk_distance_m": 177, "duration_secs": 142 },
+      { "mode": "metro", "route_name": "L1",
+        "board_stop_name": "Estación Central",
+        "alight_stop_name": "Baquedano",
+        "duration_secs": 660 },
+      ...
+    ],
+    "summary": "L1 (Estación Central → Baquedano) ➜
+                L5 (Baquedano → Vicente Valdés) ➜
+                L4 (Vicente Valdés → Protectora) (2 trasbordos)"
+  }],
+  "count": 1
+}`;
+---
+
+<section class="relative py-24 sm:py-32 bg-zinc-900/30">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="text-center">
+      <h2 class="text-sm font-semibold text-red-400 uppercase tracking-wider">Ejemplos</h2>
+      <p class="mt-4 text-3xl sm:text-4xl font-bold text-white">
+        Tres formas de usar la API
+      </p>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-3 gap-6">
+      <!-- CLI -->
+      <div class="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+        <div class="border-b border-zinc-800/60 px-6 py-4 flex items-center gap-2">
+          <span class="text-lg">🖥️</span>
+          <h3 class="font-semibold text-white">CLI</h3>
+          <span class="ml-auto text-[10px] rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-500">Terminal</span>
+        </div>
+        <div class="p-5">
+          <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>{cliCode}</code></pre>
+        </div>
+      </div>
+
+      <!-- HTTP API -->
+      <div class="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+        <div class="border-b border-zinc-800/60 px-6 py-4 flex items-center gap-2">
+          <span class="text-lg">🌐</span>
+          <h3 class="font-semibold text-white">API HTTP</h3>
+          <span class="ml-auto text-[10px] rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-500">REST</span>
+        </div>
+        <div class="p-5">
+          <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>{apiCode}</code></pre>
+        </div>
+      </div>
+
+      <!-- Agent Tools -->
+      <div class="rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+        <div class="border-b border-zinc-800/60 px-6 py-4 flex items-center gap-2">
+          <span class="text-lg">🤖</span>
+          <h3 class="font-semibold text-white">Agent Tools</h3>
+          <span class="ml-auto text-[10px] rounded-md bg-zinc-800 px-2 py-0.5 text-zinc-500">Python</span>
+        </div>
+        <div class="p-5">
+          <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>{agentCode}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- RAPTOR example -->
+    <div class="mt-10 rounded-2xl border border-zinc-800/60 bg-zinc-900/40 overflow-hidden">
+      <div class="border-b border-zinc-800/60 px-6 py-4 flex items-center gap-2">
+        <span class="text-lg">🧭</span>
+        <h3 class="font-semibold text-white">Planificador RAPTOR — Respuesta</h3>
+        <span class="ml-auto text-[10px] rounded-md bg-red-600/20 px-2 py-0.5 text-red-400">Destacado</span>
+      </div>
+      <div class="p-5">
+        <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>{raptorCode}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

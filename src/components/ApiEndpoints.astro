@@ -1,0 +1,87 @@
+---
+const endpoints = [
+  { method: 'GET', path: '/stops/search?q=providencia', desc: 'Buscar paraderos por nombre' },
+  { method: 'GET', path: '/stops/{code}', desc: 'Información completa de un paradero' },
+  { method: 'GET', path: '/stops/{code}/predictions', desc: 'Predicciones en tiempo real del paradero' },
+  { method: 'GET', path: '/routes?mode=bus', desc: 'Listar todos los recorridos' },
+  { method: 'GET', path: '/routes/{id}', desc: 'Detalle completo de un recorrido' },
+  { method: 'GET', path: '/routes/{id}/stops?direction=0', desc: 'Paraderos de un recorrido' },
+  { method: 'GET', path: '/nearby/stops?lat=...&lon=...', desc: 'Paraderos cercanos a coordenadas' },
+  { method: 'GET', path: '/nearby/station?lat=...&lon=...', desc: 'Estación de metro más cercana' },
+  { method: 'GET', path: '/routing/plan?from_lat=...&to_lat=...', desc: 'Planificar ruta óptima (RAPTOR)' },
+  { method: 'GET', path: '/routing/suggest?from_lat=...&to_lat=...', desc: 'Sugerir recorridos entre puntos' },
+  { method: 'GET', path: '/gtfs/status', desc: 'Estado de los datos GTFS locales' },
+  { method: 'GET', path: '/stats', desc: 'Estadísticas del sistema' },
+  { method: 'GET', path: '/health', desc: 'Health check de la API' },
+];
+
+function methodColor(method: string) {
+  const colors: Record<string, string> = {
+    GET: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+    POST: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
+    PATCH: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+    DELETE: 'bg-red-500/10 text-red-400 border-red-500/30',
+  };
+  return colors[method] || '';
+}
+
+function trBg(i: number) {
+  return i % 2 === 0 ? 'bg-zinc-900/20' : 'bg-zinc-900/10';
+}
+
+const curlExample = `curl http://localhost:8000/stops/PA433 | jq .
+
+{
+  "code": "PA433",
+  "name": "Plaza Italia",
+  "lat": -33.4372,
+  "lon": -70.6506,
+  "routes": ["106", "109N", "401", "405", ...]
+}
+
+curl "http://localhost:8000/routing/plan?from_lat=-33.4372&from_lon=-70.634&to_lat=-33.586&to_lon=-70.576" | jq .`;
+---
+
+<section id="api" class="relative py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="text-center">
+      <h2 class="text-sm font-semibold text-red-400 uppercase tracking-wider">API REST</h2>
+      <p class="mt-4 text-3xl sm:text-4xl font-bold text-white">
+        Endpoints listos para usar
+      </p>
+      <p class="mt-4 text-zinc-400 max-w-2xl mx-auto">
+        Swagger UI disponible en <code>/docs</code>. Todos los endpoints devuelven JSON.
+      </p>
+    </div>
+
+    <div class="mt-12 overflow-hidden rounded-2xl border border-zinc-800/60">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-zinc-900/60 border-b border-zinc-800/60">
+            <th class="px-6 py-3 text-left font-medium text-zinc-400 w-16">Método</th>
+            <th class="px-6 py-3 text-left font-medium text-zinc-400">Ruta</th>
+            <th class="hidden sm:table-cell px-6 py-3 text-left font-medium text-zinc-400">Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {endpoints.map((ep, i) => (
+            <tr class={trBg(i)}>
+              <td class="px-6 py-3">
+                <span class={`inline-block rounded-md border px-2.5 py-0.5 text-xs font-semibold font-mono ${methodColor(ep.method)}`}>
+                  {ep.method}
+                </span>
+              </td>
+              <td class="px-6 py-3 font-mono text-zinc-300">{ep.path}</td>
+              <td class="hidden sm:table-cell px-6 py-3 text-zinc-500">{ep.desc}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-zinc-800/60 bg-zinc-900/40 p-6">
+      <p class="text-sm font-medium text-zinc-400 mb-3">Ejemplo con curl</p>
+      <pre class="!m-0 bg-zinc-950/70 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>{curlExample}</code></pre>
+    </div>
+  </div>
+</section>

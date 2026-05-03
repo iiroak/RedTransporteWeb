@@ -1,0 +1,71 @@
+---
+---
+
+<section class="relative py-24 sm:py-32">
+  <div class="absolute inset-0 bg-grid opacity-30"></div>
+  <div class="relative z-10 mx-auto max-w-6xl px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-sm font-semibold text-red-400 uppercase tracking-wider">Despliegue</h2>
+        <p class="mt-4 text-3xl sm:text-4xl font-bold text-white leading-tight">
+          Del repo a producción<br/>en <span class="text-red-400">una línea</span>
+        </p>
+        <p class="mt-6 text-zinc-400 leading-relaxed text-lg">
+          La imagen oficial está publicada en GitHub Container Registry. No necesitas compilar nada. El GTFS se descarga automáticamente en el primer arranque (~150 MB). Todo el proyecto es <strong class="text-white">open source</strong> y gratuito.
+        </p>
+
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          {[
+            { value: '1 línea', label: 'Para desplegar' },
+            { value: '~150 MB', label: 'GTFS auto-descarga' },
+            { value: '130 ms', label: 'Query RAPTOR' },
+            { value: '0 DB', label: 'Todo en memoria' },
+          ].map(s => (
+            <div class="rounded-xl border border-zinc-800/60 bg-zinc-900/40 p-4">
+              <div class="text-xl font-bold text-red-400">{s.value}</div>
+              <div class="text-xs text-zinc-500 mt-0.5">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div class="rounded-2xl border border-zinc-800/60 bg-zinc-950 overflow-hidden">
+          <div class="flex items-center gap-2 px-5 py-3 border-b border-zinc-800/60 bg-zinc-900/50">
+            <span class="size-3 rounded-full bg-red-500"></span>
+            <span class="size-3 rounded-full bg-amber-500"></span>
+            <span class="size-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-3 text-xs text-zinc-500 font-mono">docker-compose.yml</span>
+          </div>
+          <div class="p-5">
+            <pre class="!m-0 bg-zinc-950/80 p-4 rounded-xl text-zinc-200 text-sm leading-relaxed overflow-x-auto"><code>services:
+  api:
+    image: ghcr.io/iiroak/redtransporteapi:latest
+    env_file: .env
+    environment:
+      - RED_TRANSPORTE_DATA_DIR=/data
+    ports:
+      - "8000:8000"
+    volumes:
+      - red_transporte_data:/data
+    restart: unless-stopped
+
+volumes:
+  red_transporte_data:</code></pre>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-4">
+          <div class="rounded-xl border border-zinc-800/60 bg-zinc-900/40 p-4">
+            <p class="text-xs text-zinc-500 mb-1">Pull de la imagen</p>
+            <code class="!text-xs">docker pull ghcr.io/iiroak/redtransporteapi:latest</code>
+          </div>
+          <div class="rounded-xl border border-zinc-800/60 bg-zinc-900/40 p-4">
+            <p class="text-xs text-zinc-500 mb-1">Precalentar GTFS</p>
+            <code class="!text-xs">docker run --rm -v red_transporte_data:/data ghcr.io/iiroak/redtransporteapi:latest uv run red-transporte gtfs update</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

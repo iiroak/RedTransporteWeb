@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red-950: #1a0505;
+  --color-red-900: #2d0a0a;
+  --color-red-800: #4a1010;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-zinc-950 text-zinc-100 font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-red-600/40 text-white;
+  }
+
+  pre {
+    @apply rounded-xl border border-zinc-800 bg-zinc-900/80 p-5 overflow-x-auto text-sm leading-relaxed;
+  }
+
+  code {
+    @apply font-mono;
+  }
+
+  :not(pre) > code {
+    @apply bg-zinc-800/60 text-red-400 px-1.5 py-0.5 rounded text-sm;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-red-500 outline-offset-2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-zinc-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-600;
+  }
+}
+
+/* Glow effect for cards */
+.glow {
+  box-shadow: 0 0 30px -10px rgba(239, 68, 68, 0.15);
+}
+
+/* Grid background pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(63, 63, 70, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 63, 70, 0.15) 1px, transparent 1px);
+  background-size: 60px 60px;
+}

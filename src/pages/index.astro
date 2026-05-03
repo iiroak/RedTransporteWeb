@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import WhatIs from '../components/WhatIs.astro';
+import Features from '../components/Features.astro';
+import ApiEndpoints from '../components/ApiEndpoints.astro';
+import CodeExamples from '../components/CodeExamples.astro';
+import Deployment from '../components/Deployment.astro';
+import UseCases from '../components/UseCases.astro';
+import Installation from '../components/Installation.astro';
+import Contributing from '../components/Contributing.astro';
+import '../styles/global.css';
+---
+
+<Layout
+  title="RedTransporteAPI — API unificada para el transporte público de Santiago"
+  description="API open source que unifica GTFS, iBus y RED para consultar paraderos, recorridos, predicciones en tiempo real y planificar rutas óptimas con RAPTOR."
+>
+  <Hero />
+  <WhatIs />
+  <Features />
+  <Deployment />
+  <ApiEndpoints />
+  <CodeExamples />
+  <UseCases />
+  <Installation />
+  <Contributing />
+</Layout>
