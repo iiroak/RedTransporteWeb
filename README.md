@@ -1,43 +1,99 @@
-# Astro Starter Kit: Minimal
+# RedTransporteWeb
 
-```sh
-pnpm create astro@latest -- --template minimal
+Landing page para [RedTransporteAPI](https://github.com/iiroak/RedTransporteAPI) — API unificada para el transporte público de Santiago de Chile.
+
+## 🚀 Inicio Rápido
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/iiroak/RedTransporteWeb.git
+cd RedTransporteWeb
+
+# Instalar dependencias
+pnpm install
+
+# Desarrollo local
+pnpm dev
+
+# Producción
+pnpm build
+pnpm preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Sitio disponible en [http://localhost:4321](http://localhost:4321)
 
-## 🚀 Project Structure
+## 🐳 Docker
 
-Inside of your Astro project, you'll see the following folders and files:
+### Usar imagen pre-construida
 
-```text
-/
-├── public/
+```bash
+docker pull ghcr.io/iiroak/redtransporteweb:latest
+docker run -d -p 4321:4321 ghcr.io/iiroak/redtransporteweb:latest
+```
+
+### Con docker-compose
+
+```yaml
+services:
+  web:
+    image: ghcr.io/iiroak/redtransporteweb:latest
+    ports:
+      - "4321:4321"
+    restart: unless-stopped
+```
+
+```bash
+docker-compose up -d
+```
+
+### Construir localmente
+
+```bash
+docker build -t redtransporteweb .
+docker run -d -p 4321:4321 redtransporteweb
+```
+
+## 🌐 Endpoints de la API
+
+La web documenta los siguientes servicios de RedTransporteAPI:
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/stops/search?q=providencia` | Buscar paraderos |
+| GET | `/stops/{code}` | Info de paradero |
+| GET | `/stops/{code}/predictions` | Predicciones en tiempo real |
+| GET | `/routes` | Listar recorridos |
+| GET | `/routes/{id}` | Detalle de recorrido |
+| GET | `/nearby/stops?lat=...&lon=...` | Paraderos cercanos |
+| GET | `/routing/plan?from_lat=...&to_lat=...` | Planificar ruta (RAPTOR) |
+
+Documentación completa en [https://github.com/iiroak/RedTransporteAPI](https://github.com/iiroak/RedTransporteAPI)
+
+## 🛠️ Stack
+
+- **Astro** — Framework web
+- **Tailwind CSS** — Estilos
+- **TypeScript** — Tipado estático
+- **pnpm** — Gestor de paquetes
+
+## 📁 Estructura
+
+```
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/   # Componentes Astro
+│   ├── layouts/       # Layouts
+│   ├── pages/         # Rutas
+│   └── styles/        # CSS global
+├── public/            # Assets estáticos
+├── .github/workflows/ # CI/CD para Docker
+├── Dockerfile
+└── docker-compose.yml
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🤝 Contributing
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Las contribuciones son bienvenidas. Por favor, abre un issue o PR en GitHub.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 📄 Licencia
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+GPL-3.0
